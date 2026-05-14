@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaCMS — Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-screen">
+        <div class="login-box">
+            <div class="login-logo">🚀</div>
+            <h2 class="login-title">NovaCMS</h2>
+            <p class="login-sub">Sign in to manage your content</p>
+            <div class="login-field">
+                <label>Username</label>
+                <input type="text" id="l-user" placeholder="admin / editor / viewer">
+            </div>
+            <div class="login-field">
+                <label>Password</label>
+                <input type="password" id="l-pass" value="123456">
+            </div>
+            <div class="login-field">
+                <label>Role</label>
+                <select id="l-role">
+                    <option value="admin">Admin</option>
+                    <option value="editor">Editor</option>
+                    <option value="viewer">Viewer</option>
+                </select>
+            </div>
+            <button class="login-btn" onclick="doLogin()">Sign In →</button>
+            <p id="login-err" class="login-err"></p>
+        </div>
+    </div>
+
+    <div id="app" style="display:none;">
+        <div class="layout">
+            <aside class="sidebar">
+                <div class="sidebar-logo">
+                    <span class="sidebar-logo-icon">🚀</span>
+                    <span class="sidebar-logo-text">NovaCMS</span>
+                </div>
+                <nav>
+                    <button class="nav-item active" onclick="nav('dashboard', this)">📊 Dashboard</button>
+                    <button class="nav-item" onclick="nav('posts', this)">📝 Posts</button>
+                    <button class="nav-item" onclick="nav('pages', this)">📄 Pages</button>
+                    <button class="nav-item" id="nav-users" onclick="nav('users', this)">👥 Users</button>
+                </nav>
+                <div class="sidebar-bottom">
+                    <div class="user-card">
+                        <div class="user-info">
+                            <p id="sidebar-name" class="user-name"></p>
+                            <p id="sidebar-role" class="user-role"></p>
+                        </div>
+                        <button class="logout-btn" onclick="doLogout()">Log Out</button>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="main">
+                <header class="topbar">
+                    <h2 id="page-title">Dashboard</h2>
+                    <div class="role-badge" id="role-badge">admin</div>
+                </header>
+
+                <section id="screen-dashboard" class="screen active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <p class="stat-value" id="d-posts">0</p>
+                            <p class="stat-name">Total Posts</p>
+                        </div>
+                        <div class="stat-card">
+                            <p class="stat-value" id="d-users">0</p>
+                            <p class="stat-name">Users</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3>Recent Activity</h3></div>
+                        <div id="activity-list" class="activity-list"></div>
+                    </div>
+                </section>
+
+                <section id="screen-posts" class="screen">
+                    <div class="toolbar">
+                        <button class="action-btn" onclick="alert('Feature coming soon!')">+ New Post</button>
+                    </div>
+                    <div class="card">
+                        <table>
+                            <thead>
+                                <tr><th>Title</th><th>Status</th><th>Author</th></tr>
+                            </thead>
+                            <tbody id="posts-table"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="screen-users" class="screen">
+                    <div class="card">
+                        <table>
+                            <thead>
+                                <tr><th>Name</th><th>Username</th><th>Role</th></tr>
+                            </thead>
+                            <tbody id="users-table"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
